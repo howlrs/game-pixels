@@ -38,20 +38,20 @@ export function escapeHtml(str) {
 }
 
 /** トップ用 (template の defaultSeo として埋まる) */
-export function buildTopSeo() {
-  const title = `${SITE_NAME} - Web で遊ぶ無料ノノグラム / ピクチャーロジック | 21 パズル収録`;
+export function buildTopSeo(puzzleCount) {
+  const title = `${SITE_NAME} - Web で遊ぶ無料ノノグラム / ピクチャーロジック | ${puzzleCount} パズル収録`;
   const description =
-    '行と列のヒント数字から塗るマスを論理だけで導く Web ノノグラム / ピクチャーロジック。5×5〜25×25 の 21 パズルすべて推測なしで解ける一意解 (CI 強制)。Undo/Redo、ズーム+パン、PWA でオフライン対応。広告・課金・登録ゼロ。';
+    `行と列のヒント数字から塗るマスを論理だけで導く Web ノノグラム / ピクチャーロジック。5×5〜25×25 の ${puzzleCount} パズルすべて推測なしで解ける一意解 (CI 強制)。Undo/Redo、ズーム+パン、PWA でオフライン対応。広告・課金・登録ゼロ。`;
   return {
     canonical: `${SITE_ORIGIN}/`,
     title,
     description,
     ogTitle: `${SITE_NAME} - Web で遊ぶ無料ノノグラム / ピクチャーロジック`,
     ogDescription:
-      '5×5〜25×25 の 21 パズルすべて推測なしで解ける一意解。Undo/Redo、ズーム+パン、PWA でオフライン対応。広告・課金・登録ゼロ。',
+      `5×5〜25×25 の ${puzzleCount} パズルすべて推測なしで解ける一意解。Undo/Redo、ズーム+パン、PWA でオフライン対応。広告・課金・登録ゼロ。`,
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt: `${SITE_NAME} - Web ノノグラム / ピクチャーロジック (うさぎパズル完成例)`,
-    jsonLd: buildVideoGameJsonLd(),
+    jsonLd: buildVideoGameJsonLd(puzzleCount),
     initialPath: '/',
   };
 }
@@ -132,7 +132,7 @@ function puzzleDifficultyJa(d) {
   }
 }
 
-function buildVideoGameJsonLd() {
+function buildVideoGameJsonLd(puzzleCount) {
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoGame',
@@ -140,7 +140,7 @@ function buildVideoGameJsonLd() {
     alternateName: ['Pixels', 'Picross', 'Nonogram'],
     url: `${SITE_ORIGIN}/`,
     description:
-      '行と列のヒント数字から塗るマスを論理だけで導く Web ノノグラム / ピクチャーロジック。5×5〜25×25 の 21 パズルすべて推測なしで解ける一意解 (CI 強制)。Undo/Redo、ズーム+パン、PWA でオフライン対応。広告・課金・登録ゼロ。',
+      `行と列のヒント数字から塗るマスを論理だけで導く Web ノノグラム / ピクチャーロジック。5×5〜25×25 の ${puzzleCount} パズルすべて推測なしで解ける一意解 (CI 強制)。Undo/Redo、ズーム+パン、PWA でオフライン対応。広告・課金・登録ゼロ。`,
     image: DEFAULT_OG_IMAGE,
     applicationCategory: 'Game',
     operatingSystem: 'Any',

@@ -75,7 +75,7 @@ async function writePage(path, seo) {
 }
 
 console.log('[1/3] Top page (/)');
-await writePage('/', buildTopSeo());
+await writePage('/', buildTopSeo(puzzles.length));
 
 console.log('[2/3] Hub pages');
 const allSeo = buildAllPuzzlesSeo(puzzles.length);
