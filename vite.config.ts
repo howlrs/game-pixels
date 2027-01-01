@@ -3,11 +3,19 @@ import react from '@vitejs/plugin-react';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 import { VitePWA } from 'vite-plugin-pwa';
 import { resolve } from 'node:path';
+import { readPuzzleCount } from './scripts/puzzle-count.mjs';
+
+const puzzleCount = readPuzzleCount();
 
 // docs/94_architecture.md §14.9 / §14.10 準拠
 export default defineConfig({
   plugins: [
     react(),
+    // index.html の %PUZZLE_COUNT% を実際のパズル数にする (dev とトップの雛形用)
+    {
+      name: 'pixels-puzzle-count',
+      transformIndexHtml: (html) => html.replaceAll('%PUZZLE_COUNT%', String(puzzleCount)),
+    },
     // Gamepad API は secure context (https) 必須 (§9.6.3)
     basicSsl(),
     // PWA: Service Worker のみ。Push/Sync は不採用 (§14.10 / §18.12)
@@ -19,7 +27,7 @@ export default defineConfig({
         short_name: 'ピクセルズ',
         // β11.2 SEO: 短い説明では検索/インストールバナーで訴求不足。長文 description で機能を網羅。
         description:
-          '行と列のヒント数字から塗るマスを論理だけで導く Web ノノグラム / ピクチャーロジック。5×5〜25×25 の 21 パズルすべて推測なしで解ける一意解 (CI 強制)。Undo/Redo、ズーム+パン、PWA でオフライン対応。広告・課金・登録ゼロ。',
+          `行と列のヒント数字から塗るマスを論理だけで導く Web ノノグラム / ピクチャーロジック。5×5〜25×25 の ${puzzleCount} パズルすべて推測なしで解ける一意解 (CI 強制)。Undo/Redo、ズーム+パン、PWA でオフライン対応。広告・課金・登録ゼロ。`,
         lang: 'ja',
         categories: ['games', 'puzzle', 'entertainment'],
         theme_color: '#000000',

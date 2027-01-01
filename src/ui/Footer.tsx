@@ -4,6 +4,12 @@
 const SITE_LAUNCH_YEAR = 2026;
 const SITE_OWNER = 'howlrs (寺島和宏)';
 
+// howlrs.net の読みもの。同じタブで開き、referrer を残す (どこから来たかを記事側で分かるように)。
+const GUIDES = [
+  { slug: 'nonogram-how-to-solve', label: 'ノノグラムの解き方' },
+  { slug: 'nonogram-large-grids', label: '大きな盤面（15×15〜25×25）の進め方' },
+];
+
 export function Footer() {
   const currentYear = new Date().getFullYear();
   const yearRange =
@@ -11,6 +17,20 @@ export function Footer() {
 
   return (
     <footer className="app-footer" aria-label="サイト情報">
+      <nav aria-label="解き方の読みもの">
+        <ul className="app-footer-links">
+          {GUIDES.map((guide) => (
+            <li key={guide.slug}>
+              <a
+                href={`https://howlrs.net/articles/${guide.slug}`}
+                className="app-footer-link"
+              >
+                {guide.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <ul className="app-footer-links">
         <li>
           <a
